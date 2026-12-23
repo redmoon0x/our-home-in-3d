@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our home in 3D</title>
+<meta name="claude:search" content="A 3D model of a low tiled-roof farmhouse with cream walls and a red-oxide base, a wooden-slat verandah and palms all round a clear yard. Turn it by dragging, zoom with a pinch or the scroll wheel, jump to the front, left, back or right side, try wall and base colours for the outside and wall colours for the hall, see it by day, in the evening with lamps lit or in monsoon rain, walk around the yard at eye level, and go in through the front door to the hall, with its raised red floor, carved black pillar and ochre walls.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@600&family=Mukta:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D model of the house. Drag to turn it, or use the arrow keys."></canvas>
+<header>
+  <h1 lang="kn">ನಮ್ಮ ಮನೆ</h1>
+  <p>Our home</p>
+</header>
+<div id="weather">
+  <div id="moods" role="group" aria-label="Time and weather">
+    <button type="button" data-mood="day" aria-pressed="true">Day</button>
+    <button type="button" data-mood="evening" aria-pressed="false">Evening</button>
+    <button type="button" data-mood="rain" aria-pressed="false">Rain</button>
+  </div>
+  <button type="button" id="sound" aria-pressed="false" hidden>Rain sound: off</button>
+</div>
+<p id="wait" role="status">Building the house…</p>
+<footer>
+  <p id="hint">Drag to turn. Pinch or scroll to zoom. Tap the front door to go in.</p>
+  <div id="stick" aria-hidden="true" hidden><i id="knob"></i></div>
+  <section id="tray" aria-label="House colours" hidden>
+    <div id="where" role="group" aria-label="Which colours">
+      <button type="button" data-where="outside" aria-pressed="true">Outside</button>
+      <button type="button" data-where="inside" aria-pressed="false">Hall walls</button>
+    </div>
+    <div id="rooms" class="row" hidden></div>
+    <div id="outside">
+    <div id="pairs" class="row"></div>
+    <div id="steps">
+      <span>Front steps</span>
+      <button type="button" data-steps="red">Red</button>
+      <button type="button" data-steps="base">Same as base</button>
+    </div>
+    </div>
+  </section>
+  <div id="bar">
+  <nav id="sides" aria-label="Sides of the house">
+    <button type="button" data-side="front">Front</button>
+    <button type="button" data-side="left">Left</button>
+    <button type="button" data-side="back">Back</button>
+    <button type="button" data-side="right">Right</button>
+  </nav>
+  <div id="tools">
+    <button type="button" id="enter">Go inside</button>
+    <button type="button" id="walk" aria-pressed="false">Walk around</button>
+    <button type="button" id="colours" aria-expanded="false" aria-controls="tray">Colours</button>
+  </div>
+  </div>
+</footer>
+<script src="three.min.js"></script>
+<script src="textures.js"></script>
+<script src="home.js"></script>
+<script src="moods.js"></script>
+<script src="hall-light.js"></script>
+<script src="hall.js"></script>
+<script src="walk.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
